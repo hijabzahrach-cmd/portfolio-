@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hijab Zahra — Full-Stack Developer & Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF1EC; --paper-raised:#F7F8F4; --ink:#1B2A41; --ink-soft:#4B5A70;
+    --amber:#E08A2C; --teal:#2F6F62; --rose:#C15B4A; --line: rgba(27,42,65,0.16);
+    --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+  }
+  body.dark{
+    --paper:#141A24; --paper-raised:#1B2330; --ink:#EDEFF2; --ink-soft:#9AA6B8;
+    --amber:#F0A94E; --teal:#4FA391; --rose:#E08272; --line: rgba(237,239,242,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased; transition:background .25s, color .25s;}
+  a{color:inherit;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 28px;}
+
+  header{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; gap:16px; flex-wrap:wrap;}
+  .brand{font-family:var(--mono); font-weight:700; letter-spacing:0.02em; font-size:15px;}
+  .brand span{color:var(--amber);}
+  nav ul{display:flex; gap:22px; list-style:none; font-family:var(--mono); font-size:12px; letter-spacing:0.03em; text-transform:uppercase;}
+  nav a{text-decoration:none; color:var(--ink-soft); transition:color .2s;}
+  nav a:hover{color:var(--ink);}
+  .mode-btn{
+    font-family:var(--mono); font-size:12px; border:1.5px solid var(--ink); color:var(--ink);
+    background:transparent; border-radius:20px; padding:6px 14px; cursor:pointer; transition:all .18s;
+  }
+  .mode-btn:hover{background:var(--ink); color:var(--paper);}
+
+  .hero{padding:70px 0 60px;}
+  .ticket{background:var(--paper-raised); border:1.5px solid var(--line); border-radius:4px; overflow:hidden;}
+  .ticket-top{display:flex; justify-content:space-between; align-items:flex-start; padding:34px 34px 20px; gap:24px; flex-wrap:wrap;}
+  .now-serving{font-family:var(--mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+  .now-serving .dot{width:7px; height:7px; border-radius:50%; background:var(--teal); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+  h1{font-weight:700; font-size:clamp(32px,5vw,50px); line-height:1.08; letter-spacing:-0.01em;}
+  .type-role{font-family:var(--mono); font-size:15.5px; color:var(--ink-soft); margin-top:14px; min-height:24px;}
+  .type-role .cursor{display:inline-block; width:2px; background:var(--amber); margin-left:2px; animation:blink 1s step-start infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .ticket-mid{padding:6px 34px 26px; max-width:640px; color:var(--ink-soft); font-size:15.5px;}
+  .ticket-bottom{border-top:2px dashed var(--line); padding:22px 34px 28px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;}
+  .links{display:flex; flex-wrap:wrap; gap:10px;}
+  .btn{font-family:var(--mono); font-size:12.5px; letter-spacing:0.03em; text-decoration:none; padding:10px 16px; border-radius:3px; border:1.5px solid var(--ink); color:var(--ink); transition:all .18s; background:transparent; cursor:pointer;}
+  .btn:hover{background:var(--ink); color:var(--paper);}
+  .btn.fill{background:var(--amber); border-color:var(--amber); color:#1B2A41;}
+  .btn.fill:hover{opacity:.85;}
+  .stub-meta{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); letter-spacing:0.04em;}
+
+  section{padding:60px 0;}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--amber); font-weight:600; margin-bottom:10px;}
+  h2{font-weight:700; font-size:clamp(24px,3.4vw,32px); margin-bottom:26px; letter-spacing:-0.01em;}
+  p.lede{font-size:16.5px; color:var(--ink-soft); max-width:680px;}
+
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
+  .fact{font-family:var(--mono); font-size:13px; padding:14px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px;}
+  .fact:last-child{border-bottom:1px solid var(--line);}
+  .fact b{color:var(--ink-soft); font-weight:500;}
+  .tagset{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .tagset span{font-family:var(--mono); font-size:12px; border:1px solid var(--line); padding:5px 11px; border-radius:20px; color:var(--ink-soft);}
+
+  .highlights{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px;}
+  .hcard{background:var(--paper-raised); border:1px solid var(--line); border-radius:4px; padding:20px; text-align:center;}
+  .hcard .hicon{font-size:26px; margin-bottom:10px;}
+  .hcard .hval{font-family:var(--mono); font-weight:700; font-size:15px;}
+  .hcard .hlabel{font-size:12.5px; color:var(--ink-soft); margin-top:4px;}
+
+  .counters{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .counter{background:var(--paper-raised); padding:22px 22px 20px;}
+  .counter-num{font-family:var(--mono); font-size:11px; color:var(--amber); font-weight:700; letter-spacing:0.08em;}
+  .counter h3{font-size:16px; margin:8px 0 12px; font-weight:600;}
+  .counter ul{list-style:none; display:flex; flex-wrap:wrap; gap:6px 8px;}
+  .counter li{font-family:var(--mono); font-size:12px; color:var(--ink-soft); background:var(--paper); border:1px solid var(--line); padding:4px 9px; border-radius:20px;}
+
+  .strengths{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px;}
+  .strength{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; background:var(--paper-raised); border:1px solid var(--line); border-radius:4px; font-size:14px;}
+  .strength .n{font-family:var(--mono); color:var(--amber); font-weight:700; font-size:12px;}
+
+  .exp-item{display:grid; grid-template-columns:150px 1fr; gap:24px; padding:24px 0; border-top:1px solid var(--line);}
+  .exp-item:last-child{border-bottom:1px solid var(--line);}
+  .exp-date{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);}
+  .exp-tag{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal); border:1px solid var(--teal); padding:2px 8px; border-radius:20px; margin-top:8px;}
+  .exp-item h3{font-size:17px; font-weight:600; margin-bottom:6px;}
+  .exp-item ul{margin-top:8px; padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+  .exp-item li{margin-bottom:4px;}
+  .learned{font-family:var(--mono); font-size:12px; color:var(--teal); margin-top:10px;}
+
+  .projects{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
+  .pcard{background:var(--paper-raised); border:1.5px solid var(--line); border-radius:4px; padding:22px; transition:transform .18s, box-shadow .18s, border-color .18s;}
+  .pcard:hover{transform:translateY(-3px); border-color:var(--amber); box-shadow:0 10px 24px rgba(27,42,65,0.08);}
+  .pcard-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;}
+  .pcard h3{font-size:16.5px; font-weight:600; line-height:1.3;}
+  .pcard .pnum{font-family:var(--mono); font-size:11px; color:var(--amber); font-weight:700; white-space:nowrap;}
+  .pcard .field-label{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-top:12px;}
+  .pcard p{font-size:14px; color:var(--ink-soft); margin-top:4px;}
+  .stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .stack span{font-family:var(--mono); font-size:11px; color:var(--ink-soft); border:1px solid var(--line); padding:3px 8px; border-radius:20px;}
+  .certs{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .cert{background:var(--paper-raised); padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;}
+  .cert-name{font-weight:600; font-size:14.5px;}
+  .cert-issuer{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+  .cert-more{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); padding:16px 20px; background:var(--paper);}
+
+  .learning{display:flex; flex-wrap:wrap; gap:10px;}
+  .learning span{font-family:var(--mono); font-size:13px; padding:8px 14px; border:1px dashed var(--amber); border-radius:20px; color:var(--amber);}
+
+  footer{padding:70px 0 60px;}
+  .contact-ticket{background:var(--ink); color:var(--paper); border-radius:4px; padding:44px 38px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;}
+  .contact-ticket h2{color:var(--paper); margin-bottom:8px;}
+  .contact-ticket p{color:color-mix(in srgb, var(--paper) 70%, transparent); font-size:14.5px;}
+  .contact-links{display:flex; flex-direction:column; gap:8px; font-family:var(--mono); font-size:13px;}
+  .contact-links a{text-decoration:none; color:var(--paper); border-bottom:1px solid color-mix(in srgb, var(--paper) 30%, transparent); padding-bottom:1px;}
+  .contact-links a:hover{border-color:var(--amber); color:var(--amber);}
+  .fine{text-align:center; font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-top:36px; letter-spacing:0.04em;}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none; transition:none;} .now-serving .dot{animation:none;}}
+
+  @media (max-width:720px){
+    nav ul{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .exp-item{grid-template-columns:1fr;}
+    .ticket-top{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">HZ<span>.</span>DEV</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="mode-btn" onclick="toggleDark()" id="modeBtn">🌙 Dark</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="ticket">
+      <div class="ticket-top">
+        <div>
+          <div class="now-serving"><span class="dot"></span>Now serving</div>
+          <h1>Hijab Zahra</h1>
+          <div class="type-role" id="typeRole"></div>
+        </div>
+      </div>
+      <div class="ticket-mid">
+        IT graduate who builds working systems end to end — from React interfaces to the SQL schemas underneath — and reads the data behind them. Currently completing a BS in Information Technology, with hands-on experience across full-stack development, database design, and business analytics.
+      </div>
+      <div class="ticket-bottom">
+        <div class="links">
+          <a class="btn" href="https://github.com/hijabzahrach-cmd" target="_blank" rel="noopener">💻 View GitHub</a>
+          <a class="btn fill" href="mailto:hijabzahrach@gmail.com">Email me</a>
+        </div>
+        <div class="stub-meta">ISSUED — BS IT, University of Chakwal · Est. completion 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="eyebrow">Profile</div>
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div>
+        <p class="lede">
+          I like problems with two ends — a user waiting on a screen, and a database quietly making that screen accurate. My BS in Information Technology gave me the fundamentals; my projects and internships gave me the practice: building full-stack systems with React and SQL, and turning raw data into decisions through analysis and reporting.
+        </p>
+        <p class="lede" style="margin-top:14px;">
+          <b style="color:var(--ink);">Career objective:</b> I'm looking for an entry-level software development or data analytics role where I can contribute what I've built so far, keep learning fast, and grow alongside a team that ships real products.
+        </p>
+        <div class="tagset">
+          <span>Full-Stack Development</span><span>Data Analytics</span><span>Dashboard Development</span><span>Problem Solving</span>
+        </div>
+      </div>
+      <div>
+        <div class="fact"><span>Location</span><b>Chakwal, Punjab, Pakistan</b></div>
+        <div class="fact"><span>Education</span><b>BS IT · University of Chakwal · 2022–2026</b></div>
+        <div class="fact"><span>Focus</span><b>Full-stack + Data Analytics</b></div>
+        <div class="fact"><span>Languages</span><b>English, Urdu</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="reveal">
+    <div class="eyebrow">At a glance</div>
+    <h2>Highlights</h2>
+    <div class="highlights">
+      <div class="hcard"><div class="hicon">🎓</div><div class="hval">BS IT</div><div class="hlabel">Graduate, 2026</div></div>
+      <div class="hcard"><div class="hicon">💼</div><div class="hval">2 Internships</div><div class="hlabel">Data & Analytics</div></div>
+      <div class="hcard"><div class="hicon">📂</div><div class="hval">6 Projects</div><div class="hlabel">Full-stack & ML</div></div>
+      <div class="hcard"><div class="hicon">📜</div><div class="hval">11 Certificates</div><div class="hlabel">Coursera, DigiSkills, HP LIFE</div></div>
+      <div class="hcard"><div class="hicon">🚀</div><div class="hval">Always learning</div><div class="hlabel">DSA & advanced BI</div></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <div class="eyebrow">Toolkit</div>
+    <h2>Technical Skills</h2>
+    <div class="counters">
+      <div class="counter">
+        <div class="counter-num">FRONTEND</div><h3>Interfaces</h3>
+        <ul><li>React.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Responsive design</li></ul>
+      </div>
+      <div class="counter">
+        <div class="counter-num">BACKEND & DATA</div><h3>Systems</h3>
+        <ul><li>Node.js</li><li>REST APIs</li><li>SQL</li><li>Database design</li><li>Query optimization</li></ul>
+      </div>
+      <div class="counter">
+        <div class="counter-num">ANALYTICS</div><h3>Data & BI</h3>
+        <ul><li>Python</li><li>Scikit-learn</li><li>Power BI (basics)</li><li>Excel (Advanced)</li><li>Google Sheets</li><li>Data visualization</li></ul>
+      </div>
+      <div class="counter">
+        <div class="counter-num">MACHINE LEARNING</div><h3>ML Basics</h3>
+        <ul><li>Basic classification</li><li>Basic regression</li><li>Model evaluation basics</li><li>Data cleaning for ML</li></ul>
+      </div>
+      <div class="counter">
+        <div class="counter-num">BUSINESS & FINANCE</div><h3>Commercial awareness</h3>
+        <ul><li>Marketing analytics</li><li>Startup strategy</li><li>Entrepreneurship</li><li>QuickBooks</li><li>Finance basics</li></ul>
+      </div>
+      <div class="counter">
+        <div class="counter-num">SECURITY</div><h3>Cyber fundamentals</h3>
+        <ul><li>Security awareness</li><li>Cyber risk basics</li></ul>
+      </div>
+      <div class="counter">
+        <div class="counter-num">TOOLS</div><h3>Workflow</h3>
+        <ul><li>Git & GitHub</li><li>MS Office Suite</li><li>Workflow automation</li><li>Freelance client workflow</li></ul>
+      </div>
+      <div class="counter">
+        <div class="counter-num">SOFT SKILLS</div><h3>Collaboration</h3>
+        <ul><li>Communication</li><li>Teamwork</li><li>Time management</li><li>Fast learning</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL STRENGTHS -->
+  <section class="reveal">
+    <div class="eyebrow">Strengths</div>
+    <h2>Technical Strengths</h2>
+    <div class="strengths">
+      <div class="strength"><span class="n">01</span><span>Full-stack web development, from UI to database</span></div>
+      <div class="strength"><span class="n">02</span><span>REST API design and integration</span></div>
+      <div class="strength"><span class="n">03</span><span>Relational database design & management</span></div>
+      <div class="strength"><span class="n">04</span><span>Responsive UI development</span></div>
+      <div class="strength"><span class="n">05</span><span>Business data visualization & dashboards</span></div>
+      <div class="strength"><span class="n">06</span><span>Applied problem-solving under real project constraints</span></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="reveal">
+    <div class="eyebrow">Track record</div>
+    <h2>Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-date">Apr – May 2026</div>
+      <div>
+        <h3>Data Science & Analytics Intern</h3>
+        <div class="stub-meta" style="margin-bottom:6px;">Developers Hub Corporation</div>
+        <ul>
+          <li>Applied data-driven methods to analyze business data and generate insights</li>
+          <li>Worked across data processing, visualization, and professional reporting</li>
+        </ul>
+        <div class="learned">→ Learned: turning messy raw data into a clean, decision-ready report</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jun 2025</div>
+      <div>
+        <h3>Global Market Sales & Trading Analytics</h3>
+        <span class="exp-tag">Virtual job simulation</span>
+        <div class="stub-meta" style="margin:8px 0 6px;">Deloitte — Bank of America Simulation</div>
+        <ul>
+          <li>Applied data-driven methods to evaluate trading performance and assess financial risk</li>
+          <li>Collaborated on developing and optimizing trading strategies using analytical tools</li>
+          <li>Gained exposure to financial data analysis, market dynamics, and professional reporting</li>
+        </ul>
+        <div class="learned">→ Learned: how analytical rigor applies to real financial decision-making</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="eyebrow">Build log</div>
+    <h2>Featured Projects</h2>
+    <div class="projects">
+
+      <div class="pcard">
+        <div class="pcard-head"><h3>TriHub Tech — Queue Management System</h3><span class="pnum">FYP</span></div>
+        <p>Final year project. A full-stack system for managing customer queues with real-time tracking, registration, and automatic number assignment for both customers and staff.</p>
+        <div class="field-label">Key features</div>
+        <p>Real-time queue tracking · customer registration · staff-side queue dashboard · workflow automation to reduce wait time</p>
+        <div class="field-label">Tech stack</div>
+        <div class="stack"><span>React.js</span><span>Node.js</span><span>SQL</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><h3>Learning Management System</h3><span class="pnum">002</span></div>
+        <p>A full-stack LMS supporting course creation, student enrollment, and progress tracking across three user roles.</p>
+        <div class="field-label">Key features</div>
+        <p>Role-based access for admins, instructors, and students · RESTful APIs · relational database for users, courses, and content</p>
+        <div class="field-label">Tech stack</div>
+        <div class="stack"><span>React.js</span><span>REST API</span><span>SQL</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><h3>Hospital Management System</h3><span class="pnum">003</span></div>
+        <p>A database-driven system for managing patient records, appointments, and staff data.</p>
+        <div class="field-label">Key features</div>
+        <p>Patient record management · appointment scheduling · staff data tracking</p>
+        <div class="field-label">Tech stack</div>
+        <div class="stack"><span>SQL</span><span>Database design</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><h3>ML Classification & Regression Models</h3><span class="pnum">004</span></div>
+        <p>Supervised machine learning models built for classification and regression tasks, from raw data to evaluated model.</p>
+        <div class="field-label">Key features</div>
+        <p>Data preprocessing & feature engineering · Linear/Logistic Regression, Decision Trees · evaluation via accuracy, RMSE, confusion matrix</p>
+        <div class="field-label">Tech stack</div>
+        <div class="stack"><span>Python</span><span>Scikit-learn</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><h3>Makeup Website</h3><span class="pnum">005</span></div>
+        <p>A responsive e-commerce style frontend built for a beauty retail concept.</p>
+        <div class="field-label">Key features</div>
+        <p>Responsive layout across devices · product-style browsing UI</p>
+        <div class="field-label">Tech stack</div>
+        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><h3>Word Puzzle Game</h3><span class="pnum">006</span></div>
+        <p>An interactive browser-based word game with dynamic logic and score tracking.</p>
+        <div class="field-label">Key features</div>
+        <p>Dynamic puzzle logic · live score tracking · browser-based, no install needed</p>
+        <div class="field-label">Tech stack</div>
+        <div class="stack"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs" class="reveal">
+    <div class="eyebrow">Verified</div>
+    <h2>Certifications</h2>
+    <div class="certs">
+      <div class="cert"><div><div class="cert-name">Global Market Sales and Trading Analyst</div><div class="cert-issuer">Deloitte</div></div></div>
+      <div class="cert"><div><div class="cert-name">Google Data Analytics Professional Certificate</div><div class="cert-issuer">Coursera</div></div></div>
+      <div class="cert"><div><div class="cert-name">Cybersecurity Job Simulation</div><div class="cert-issuer">Coursera</div></div></div>
+      <div class="cert"><div><div class="cert-name">Marketing Analytics</div><div class="cert-issuer">Coursera</div></div></div>
+      <div class="cert"><div><div class="cert-name">SQL Foundations</div><div class="cert-issuer">Coursera</div></div></div>
+      <div class="cert"><div><div class="cert-name">Data Analytics and Business Intelligence</div><div class="cert-issuer">Certification</div></div></div>
+      <div class="cert"><div><div class="cert-name">Data Science and Analytics</div><div class="cert-issuer">DigiSkills</div></div></div>
+      <div class="cert"><div><div class="cert-name">Startup Strategies and Entrepreneurship</div><div class="cert-issuer">DigiSkills</div></div></div>
+      <div class="cert"><div><div class="cert-name">Freelancing</div><div class="cert-issuer">DigiSkills</div></div></div>
+      <div class="cert"><div><div class="cert-name">QuickBooks</div><div class="cert-issuer">DigiSkills</div></div></div>
+      <div class="cert"><div><div class="cert-name">Basics of Finance</div><div class="cert-issuer">HP LIFE</div></div></div>
+    </div>
+  </section>
+
+  <!-- CURRENTLY LEARNING -->
+  <section id="learning" class="reveal">
+    <div class="eyebrow">In progress</div>
+    <h2>Currently Learning</h2>
+    <p class="lede" style="margin-bottom:18px;">Growth areas I'm actively working on, aligned with the software development and data analytics roles I'm targeting.</p>
+    <div class="learning">
+      <span>Data Structures & Algorithms</span>
+      <span>Advanced SQL & Query Optimization</span>
+      <span>Power BI (Advanced)</span>
+      <span>Deeper React.js patterns</span>
+      <span>Cloud Fundamentals (AWS Basics)</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact" class="reveal">
+    <div class="contact-ticket">
+      <div>
+        <h2>Let's work together</h2>
+        <p>Open to software development and data roles — full-time, internship, or contract.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:hijabzahrach@gmail.com">hijabzahrach@gmail.com</a>
+        <a href="tel:03198531836">0319 8531836</a>
+        <a href="https://linkedin.com/in/hijab-zahra-37423831a" target="_blank" rel="noopener">linkedin.com/in/hijab-zahra</a>
+        <a href="https://github.com/hijabzahrach-cmd" target="_blank" rel="noopener">github.com/hijabzahrach-cmd</a>
+      </div>
+    </div>
+    <div class="fine">© 2026 HIJAB ZAHRA — ALL RIGHTS RESERVED</div>
+  </footer>
+
+</main>
+
+<script>
+  function toggleDark(){
+    const body = document.body;
+    body.classList.toggle('dark');
+    const btn = document.getElementById('modeBtn');
+    btn.textContent = body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
+  }
+
+  // typing animation
+  const roles = ["IT Graduate", "Full-Stack Developer", "Data Analytics Intern"];
+  const typeEl = document.getElementById('typeRole');
+  let ri = 0, ci = 0, deleting = false;
+  function typeLoop(){
+    const current = roles[ri];
+    if(!deleting){
+      ci++;
+      typeEl.innerHTML = current.slice(0,ci) + '<span class="cursor">&nbsp;</span>';
+      if(ci === current.length){ deleting = true; setTimeout(typeLoop, 1200); return; }
+    } else {
+      ci--;
+      typeEl.innerHTML = current.slice(0,ci) + '<span class="cursor">&nbsp;</span>';
+      if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+    }
+    setTimeout(typeLoop, deleting ? 40 : 70);
+  }
+  typeLoop();
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
